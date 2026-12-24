@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>nothing_iql — IQL</title>
+    <meta
+      name="description"
+      content="nothing_iql (IQL): сайты, визуал и прототипы без лишнего шума."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/iql-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=JetBrains+Mono:wght@300;400&family=Space+Grotesk:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("iql-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="shell" id="top">
+      <!-- 1. ОСНОВНАЯ ИНФОРМАЦИЯ + 2. НАВИГАЦИЯ -->
+      <section class="top-grid" aria-label="Основная информация и навигация">
+        <!-- Основная информация -->
+        <article class="card info-card" id="info">
+          <div class="info-top">
+            <a href="#top" aria-label="IQL">
+              <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="68 26 200 72" aria-hidden="true">
+                <rect x="78" y="34" width="6" height="52" fill="currentColor" />
+                <circle cx="152" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="5" />
+                <line x1="168" y1="74" x2="184" y2="90" stroke="#A31616" stroke-width="5" />
+                <path d="M210 34 V86 H244" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" />
+                <circle cx="256" cy="34" r="3" fill="#A31616" />
+              </svg>
+            </a>
+
+            <div class="clock" aria-live="off">
+              <span class="clock-day" id="clockDay">ЧЕТВЕРГ</span>
+              <span class="clock-time" id="clockTime">21:20</span>
+            </div>
+          </div>
+
+          <div>
+            <h1 class="hero-title">
+              nothing_iql <span class="red">·</span><br />
+              сайты и минималистичный визуал.
+            </h1>
+            <p class="hero-sub">
+              Игилик Кунанбаев · Туркестан, Казахстан. Делаю чистые цифровые решения без визуального шума.
+            </p>
+          </div>
+
+          <div class="info-links">
+            <a href="https://t.me/nothing_iql" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            <a href="https://wa.me/77713511364" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a href="https://instagram.com/nothing_iql" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://github.com/nothingigl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Навигация -->
+        <nav class="card nav-card" aria-label="Навигация">
+          <div class="nav-top">
+            <span class="label"><span class="dot" aria-hidden="true"></span>Навигация</span>
+            <button type="button" class="theme-btn" id="themeToggle" aria-label="Переключить тему">
+              <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <span id="themeText">Светлая</span>
+            </button>
+          </div>
+
+          <div class="nav-list">
+            <a class="nav-item" href="#services">
+              <span>Услуги</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="nav-item" href="#projects">
+              <span>Проекты</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="nav-item" href="#about">
+              <span>Обо мне</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </nav>
+      </section>
+
+      <!-- 3. УСЛУГИ (Expand on hover/click, push others aside) -->
+      <section class="card services-card" id="services" aria-labelledby="servicesTitle">
+        <div class="section-head">
+          <div>
+            <span class="label"><span class="dot" aria-hidden="true"></span>Услуги</span>
+            <h2 class="section-title" id="servicesTitle">Что могу сделать</h2>
+          </div>
+          <span class="services-ask-note">
+            <span class="dot" aria-hidden="true"></span>
+            Подробнее можете спросить самого
+          </span>
+        </div>
+
+        <div class="expand-strip" data-strip>
+          <button type="button" class="expand-panel" data-panel aria-expanded="false">
+            <div>
+              <div class="panel-head">
+                <span class="panel-num"><span class="dot" aria-hidden="true"></span>01</span>
+              </div>
+              <h3 class="panel-title">Сайты</h3>
+              <div class="panel-details">
+                <ul class="panel-list">
+                  <li>Визитка / QR-меню</li>
+                  <li>Лендинг под услугу</li>
+                  <li>Многостраничник / каталог</li>
+                </ul>
+              </div>
+            </div>
+            <span class="panel-foot">Наведите или нажмите</span>
+          </button>
+
+          <button type="button" class="expand-panel" data-panel aria-expanded="false">
+            <div>
+              <div class="panel-head">
+                <span class="panel-num"><span class="dot" aria-hidden="true"></span>02</span>
+              </div>
+              <h3 class="panel-title">Визуал</h3>
+              <div class="panel-details">
+                <ul class="panel-list">
+                  <li>Посты и карусели</li>
+                  <li>Презентации</li>
+                  <li>Мини-брендинг</li>
+                </ul>
+              </div>
+            </div>
+            <span class="panel-foot">Наведите или нажмите</span>
+          </button>
+
+          <button type="button" class="expand-panel" data-panel aria-expanded="false">
+            <div>
+              <div class="panel-head">
+                <span class="panel-num"><span class="dot" aria-hidden="true"></span>03</span>
+              </div>
+              <h3 class="panel-title">Прототипы</h3>
+              <div class="panel-details">
+                <ul class="panel-list">
+                  <li>Веб-приложения</li>
+                  <li>Быстрый запуск MVP</li>
+                  <li>Адаптация под телефон</li>
+                </ul>
+              </div>
+            </div>
+            <span class="panel-foot">Наведите или нажмите</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. ПРОЕКТЫ (Expand on hover/click, push others aside) -->
+      <section class="card projects-card" id="projects" aria-labelledby="projectsTitle">
+        <div class="section-head">
+          <div>
+            <span class="label"><span class="dot" aria-hidden="true"></span>Проекты</span>
+            <h2 class="section-title" id="projectsTitle">Работы</h2>
+          </div>
+          <span class="section-note">Наведите, чтобы раскрыть</span>
+        </div>
+
+        <div class="proj-strip" data-strip>
+          <div class="expand-panel" data-panel role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <div class="panel-head">
+                <span class="panel-num"><span class="dot" aria-hidden="true"></span>01</span>
+              </div>
+              <h3 class="panel-title">Qazbeks</h3>
+              <div class="panel-details">
+                <p class="proj-tags">Брендинг / Маркетинг / Приложение</p>
+                <p class="proj-desc">Упаковка локальной кофейни в Туркестане и приложение лояльности QAZ.</p>
+                <a class="proj-link" href="https://appqazbeks-coffee.vercel.app" target="_blank" rel="noopener noreferrer">Открыть QAZ ↗</a>
+              </div>
+            </div>
+            <span class="panel-foot">@qazbeks_coffee</span>
+          </div>
+
+          <div class="expand-panel" data-panel role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <div class="panel-head">
+                <span class="panel-num"><span class="dot" aria-hidden="true"></span>02</span>
+              </div>
+              <h3 class="panel-title">IQL</h3>
+              <div class="panel-details">
+                <p class="proj-tags">Дизайн-система / Веб</p>
+                <p class="proj-desc">Личная визуальная система nothing_iql: палитра, шрифты, логотип и UI.</p>
+              </div>
+            </div>
+            <span class="panel-foot">nothing_iql</span>
+          </div>
+
+          <div class="expand-panel" data-panel role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <div class="panel-head">
+                <span class="panel-num"><span class="dot" aria-hidden="true"></span>03</span>
+              </div>
+              <h3 class="panel-title">Cafe-Vibes</h3>
+              <div class="panel-details">
+                <p class="proj-tags">Веб-приложение</p>
+                <p class="proj-desc">Прототип веб-приложения для кофейни с адаптивным интерфейсом.</p>
+              </div>
+            </div>
+            <span class="panel-foot">Prototype</span>
+          </div>
+
+          <div class="expand-panel" data-panel role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <div class="panel-head">
+                <span class="panel-num"><span class="dot" aria-hidden="true"></span>04</span>
+              </div>
+              <h3 class="panel-title">Дюна 3</h3>
+              <div class="panel-details">
+                <p class="proj-tags">Дизайн постов / Сторителлинг</p>
+                <p class="proj-desc">4-страничная визуальная карусель с разбором лора в тёмной эстетике.</p>
+              </div>
+            </div>
+            <span class="panel-foot">Карусель</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ОБО МНЕ (КОРОТКО) -->
+      <section class="card about-card" id="about" aria-labelledby="aboutTitle">
+        <div>
+          <span class="label"><span class="dot" aria-hidden="true"></span>Обо мне</span>
+          <h2 class="section-title" id="aboutTitle">Коротко</h2>
+        </div>
+        <p class="about-text">
+          Коротко о себе — допишу позже.
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

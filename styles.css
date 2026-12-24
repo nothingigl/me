@@ -1,0 +1,586 @@
+/* ============================================================
+   nothing_iql (IQL) — Minimal 5-Section Bento Portfolio
+   Palette: nothing_iql_style.zip (Dark default + Warm Bone Light)
+   Interactive: Hover/Click expands active Service, pushes siblings aside
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  --canvas: #080808;
+  --card-bg: #141414;
+  --card-bg-elevated: #1B1B1B;
+  --card-sub-bg: #0E0E0E;
+  --card-border: #262626;
+  --ink: #F2F0EC;
+  --ink-muted: #8E8E93;
+  --ink-faint: #636366;
+  --red: #8B0000;
+  --red-bright: #A31616;
+
+  --toggle-bg: #1F1F1F;
+  --toggle-ink: #F2F0EC;
+  --toggle-border: #323232;
+
+  --font-display: "Space Grotesk", -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --gap: 12px;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --ease: 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fast: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --card-bg: #F4F2EE;
+  --card-bg-elevated: #FFFFFF;
+  --card-sub-bg: #E9E6E0;
+  --card-border: rgba(17, 17, 17, 0.1);
+  --ink: #111111;
+  --ink-muted: #666460;
+  --ink-faint: #8C8982;
+  --red: #991B1B;
+  --red-bright: #A31616;
+
+  --toggle-bg: #2C2C2C;
+  --toggle-ink: #F4F2EE;
+  --toggle-border: rgba(255, 255, 255, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--red-bright);
+  outline-offset: 2px;
+}
+
+.shell {
+  width: min(100% - 24px, 1180px);
+  margin-inline: auto;
+  padding: 20px 0 36px;
+  display: grid;
+  gap: var(--gap);
+}
+
+.card {
+  background-color: var(--card-bg);
+  color: var(--ink);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  transition: border-color var(--ease-fast), background-color var(--ease-fast), color var(--ease-fast);
+}
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--red-bright);
+  flex-shrink: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ============================================================
+   ROW 1: ОСНОВНАЯ ИНФОРМАЦИЯ + НАВИГАЦИЯ
+   ============================================================ */
+.top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+@media (min-width: 860px) {
+  .top-grid {
+    grid-template-columns: minmax(0, 1.85fr) minmax(260px, 0.85fr);
+  }
+}
+
+/* 1. Main Info Card */
+.info-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.25rem;
+  min-height: 310px;
+}
+
+.info-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.logo-svg {
+  height: 30px;
+  width: auto;
+  display: block;
+  color: var(--ink);
+}
+
+.clock {
+  text-align: right;
+  font-family: var(--font-mono);
+  line-height: 1.25;
+}
+
+.clock-day {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.clock-time {
+  display: block;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.hero-title {
+  font-size: clamp(1.65rem, 3.1vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero-title .red {
+  color: var(--red-bright);
+}
+
+.hero-sub {
+  margin-top: 0.85rem;
+  max-width: 48ch;
+  font-size: 0.94rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.info-links a {
+  transition: color var(--ease-fast);
+}
+
+.info-links a:hover {
+  color: var(--red-bright);
+}
+
+/* 2. Navigation Card */
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.nav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--toggle-bg);
+  color: var(--toggle-ink);
+  border: 1px solid var(--toggle-border);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color var(--ease-fast);
+}
+
+.theme-btn:hover {
+  border-color: var(--red-bright);
+}
+
+.theme-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.nav-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.nav-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--card-border);
+  background-color: var(--card-sub-bg);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: border-color var(--ease-fast), transform var(--ease-fast);
+}
+
+.nav-item:hover {
+  border-color: var(--red-bright);
+  transform: translateX(3px);
+}
+
+.nav-item .arrow {
+  color: var(--ink-muted);
+  transition: color var(--ease-fast), transform var(--ease-fast);
+}
+
+.nav-item:hover .arrow {
+  color: var(--red-bright);
+  transform: translate(2px, -2px);
+}
+
+/* ============================================================
+   ROW 2: УСЛУГИ — EXPAND ON HOVER/CLICK, PUSH OTHERS ASIDE
+   ============================================================ */
+.services-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem 1.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+}
+
+.section-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+/* Horizontal Expanding Strip */
+.expand-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 820px) {
+  .expand-strip {
+    flex-direction: row;
+    height: 248px;
+  }
+}
+
+.expand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.3rem 1.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--card-border);
+  background-color: var(--card-sub-bg);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  flex: 1 1 0;
+  min-width: 0;
+  transition:
+    flex-grow var(--ease),
+    border-color var(--ease-fast),
+    background-color var(--ease-fast);
+}
+
+/* When one panel is hovered/active, it expands and siblings shift aside */
+@media (min-width: 820px) {
+  .expand-strip.has-active .expand-panel {
+    flex-grow: 0.65;
+  }
+
+  .expand-strip.has-active .expand-panel.is-active {
+    flex-grow: 3.1;
+    border-color: var(--red-bright);
+    background-color: var(--card-bg-elevated);
+  }
+}
+
+@media (max-width: 819px) {
+  .expand-panel.is-active {
+    border-color: var(--red-bright);
+    background-color: var(--card-bg-elevated);
+  }
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.panel-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 400;
+  color: var(--ink);
+  margin-top: 0.5rem;
+  white-space: nowrap;
+}
+
+/* Details revealed smoothly when expanded */
+.panel-details {
+  margin-top: 1rem;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 0.28s ease,
+    transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.expand-panel.is-active .panel-details {
+  opacity: 1;
+  max-height: 220px;
+  transform: translateY(0);
+}
+
+.panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--ink);
+  min-width: 240px;
+}
+
+.panel-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.panel-list li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--red-bright);
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+
+.panel-foot {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.2s ease;
+}
+
+#services .expand-panel.is-active .panel-foot {
+  opacity: 0;
+}
+
+.services-ask-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ============================================================
+   ROW 3: ПРОЕКТЫ — EXPAND ON HOVER/CLICK, PUSH OTHERS ASIDE
+   ============================================================ */
+.projects-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.proj-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 820px) {
+  .proj-strip {
+    flex-direction: row;
+    height: 230px;
+  }
+
+  .proj-strip.has-active .expand-panel {
+    flex-grow: 0.65;
+  }
+
+  .proj-strip.has-active .expand-panel.is-active {
+    flex-grow: 2.8;
+    border-color: var(--red-bright);
+    background-color: var(--card-bg-elevated);
+  }
+}
+
+.proj-desc {
+  font-size: 0.87rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  max-width: 42ch;
+  min-width: 220px;
+}
+
+.proj-tags {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-faint);
+  margin-bottom: 0.55rem;
+}
+
+.proj-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--red-bright);
+  padding-bottom: 1px;
+}
+
+/* ============================================================
+   ROW 4: ОБО МНЕ (КОРОТКО)
+   ============================================================ */
+.about-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .about-card {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+.about-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink);
+}

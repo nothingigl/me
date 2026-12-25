@@ -7,7 +7,7 @@
     <title>IQL — Игилик Кунанбаев</title>
     <meta
       name="description"
-      content="Портфолио Игилика Кунанбаева (nothing_iql): вайб-кодинг, сайты разной сложности, визуальное оформление, монтаж видео и мобилография."
+      content="Портфолио Игилика Кунанбаева (nothing_iql): разработка сайтов, лендингов, интерактивных интерфейсов и веб-приложений (PWA)."
     />
     <link rel="icon" type="image/svg+xml" href="assets/iql-logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,10 +31,16 @@
     </script>
   </head>
   <body>
+    <div class="bg-texture" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+      <span class="cursor-label" id="cursorLabel"></span>
+    </div>
+
     <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
 
-    <!-- Header: only IQL logo on the left -->
-    <header class="site-header">
+    <!-- Header: Glassmorphic sticky navigation -->
+    <header class="site-header" id="siteHeader">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="IQL">
           <svg
@@ -52,6 +58,7 @@
         </a>
 
         <nav class="header-nav" aria-label="Основная навигация">
+          <a href="#services" data-i18n="navServices">Стек</a>
           <a href="#projects" data-i18n="navProjects">Проекты</a>
           <a href="#certificates" data-i18n="navCert">Сертификаты</a>
           <a href="#contacts" data-i18n="navContacts">Контакты</a>
@@ -111,6 +118,7 @@
 
     <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
       <nav aria-label="Мобильная навигация">
+        <a href="#services" data-i18n="navServices">Стек</a>
         <a href="#projects" data-i18n="navProjects">Проекты</a>
         <a href="#certificates" data-i18n="navCert">Сертификаты</a>
         <a href="#contacts" data-i18n="navContacts">Контакты</a>
@@ -118,70 +126,168 @@
     </div>
 
     <main id="main">
-      <!-- 1. HERO: Who I am + Short Capabilities -->
+      <!-- 1. HERO: Bold Editorial Typography + Status Badge -->
       <section class="hero" id="top">
-        <div class="container hero-grid">
-          <div>
+        <div class="container">
+          <div class="hero-top-row hero-anim" style="--hero-delay: 0ms">
+            <span class="status-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="statusBadge">Открыт к проектам</span>
+            </span>
             <p class="eyebrow">
               <span class="dot" aria-hidden="true"></span>
               <span data-i18n="eyebrow">@nothing_iql · Туркестан, Казахстан</span>
             </p>
-            <h1 class="hero-title" data-i18n="heroName">Игилик Кунанбаев</h1>
-            <p class="hero-role" data-i18n="heroRole">
-              Вайб-кодинг, сайты и визуальный контент.
-            </p>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-line-clip">
+              <span class="hero-line hero-anim" style="--hero-delay: 80ms" data-i18n="heroName">Игилик Кунанбаев</span>
+            </span>
+            <span class="hero-line-clip">
+              <span class="hero-line hero-line--muted hero-anim" style="--hero-delay: 160ms" data-i18n="heroRole">Сайты, интерфейсы и PWA.</span>
+            </span>
+          </h1>
+
+          <div class="hero-bottom-grid hero-anim" style="--hero-delay: 240ms">
             <p class="hero-lead" data-i18n="heroLead">
-              Делаю сайты разной сложности, оформляю посты и карточки меню, снимаю и монтирую видеоролики. Без лишнего шума — понятно, чисто и по делу.
+              Проектирую и разрабатываю быстрые сайты, лендинги, интерактивные интерфейсы и веб-приложения (PWA). Чистая структура, живая типографика и фокус на том, чтобы продукт работал на задачу.
             </p>
+
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects" data-i18n="ctaProjects">Смотреть проекты</a>
-              <a class="btn btn-secondary" href="#contacts" data-i18n="ctaContacts">Связаться</a>
+              <a class="btn btn-primary magnetic" href="#projects" data-i18n="ctaProjects">Смотреть проекты</a>
+              <a class="btn btn-secondary magnetic" href="#contacts" data-i18n="ctaContacts">Обсудить задачу</a>
             </div>
           </div>
 
-          <aside class="skills-index" aria-labelledby="skillsLabel">
-            <div class="skills-label" id="skillsLabel">
-              <span data-i18n="skillsHeading">Что умею</span>
-              <span>IQL</span>
+          <div class="hero-strip hero-anim" style="--hero-delay: 320ms">
+            <div class="hero-strip-item">
+              <span class="strip-label" data-i18n="stripFocusLabel">Фокус</span>
+              <span class="strip-val" data-i18n="stripFocusVal">Web · UI · PWA</span>
             </div>
-
-            <div class="skill-row">
-              <span class="skill-num">01</span>
-              <div>
-                <h2 class="skill-title" data-i18n="skill1Title">Вайб-кодинг и сайты</h2>
-                <p class="skill-desc" data-i18n="skill1Desc">
-                  Сайты разной сложности: визитки, лендинги, веб-приложения и рабочие прототипы.
-                </p>
-              </div>
+            <div class="hero-strip-item">
+              <span class="strip-label" data-i18n="stripFormatLabel">Формат</span>
+              <span class="strip-val" data-i18n="stripFormatVal">Под ключ / Прототипы</span>
             </div>
-
-            <div class="skill-row">
-              <span class="skill-num">02</span>
-              <div>
-                <h2 class="skill-title" data-i18n="skill2Title">Оформление и дизайн</h2>
-                <p class="skill-desc" data-i18n="skill2Desc">
-                  Посты для соцсетей, карточки меню, несложные дизайнерские макеты, декоры и титульные листы.
-                </p>
-              </div>
+            <div class="hero-strip-item">
+              <span class="strip-label" data-i18n="stripBaseLabel">Локация</span>
+              <span class="strip-val" data-i18n="stripBaseVal">Туркестан · Удалённо</span>
             </div>
-
-            <div class="skill-row">
-              <span class="skill-num">03</span>
-              <div>
-                <h2 class="skill-title" data-i18n="skill3Title">Видео и мобилография</h2>
-                <p class="skill-desc" data-i18n="skill3Desc">
-                  Съёмка на телефон и монтаж видеороликов — от коротких вертикальных видео до презентаций.
-                </p>
-              </div>
+            <div class="hero-strip-item">
+              <span class="strip-label" data-i18n="stripHandleLabel">Профиль</span>
+              <span class="strip-val">kunanbaev.vercel.app</span>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
 
-      <!-- 2. PROJECTS -->
+      <!-- 2. SERVICES & STACK BENTO -->
+      <section class="section" id="services" aria-labelledby="servicesHeading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span data-i18n="servicesKicker">Подход и возможности</span>
+              </p>
+              <h2 class="section-title" id="servicesHeading" data-i18n="servicesTitle">Что я делаю</h2>
+            </div>
+            <p class="section-note" data-i18n="servicesNote">
+              Коротко о задачах, технологиях и том, как проходит работа от идеи до запуска.
+            </p>
+          </div>
+
+          <div class="services-bento">
+            <!-- Card 01 -->
+            <article class="bento-card service-card reveal" style="--delay: 0ms">
+              <div class="card-head-mono">
+                <span class="card-index">01</span>
+                <span class="card-kicker" data-i18n="srv1Tag">WEB</span>
+              </div>
+              <h3 class="service-title" data-i18n="srv1Title">Сайты и лендинги</h3>
+              <p class="service-desc" data-i18n="srv1Desc">
+                Адаптивные лендинги, сайты-визитки и промо-страницы с выверенной типографикой, чистой вёрсткой и высокой скоростью загрузки.
+              </p>
+            </article>
+
+            <!-- Card 02 -->
+            <article class="bento-card service-card reveal" style="--delay: 70ms">
+              <div class="card-head-mono">
+                <span class="card-index">02</span>
+                <span class="card-kicker" data-i18n="srv2Tag">APP</span>
+              </div>
+              <h3 class="service-title" data-i18n="srv2Title">Веб-приложения и PWA</h3>
+              <p class="service-desc" data-i18n="srv2Desc">
+                Интерактивные сервисы, личные кабинеты, системы с ролями и офлайн-режимом, которые устанавливаются прямо на смартфон.
+              </p>
+            </article>
+
+            <!-- Card 03 -->
+            <article class="bento-card service-card reveal" style="--delay: 140ms">
+              <div class="card-head-mono">
+                <span class="card-index">03</span>
+                <span class="card-kicker" data-i18n="srv3Tag">MOTION</span>
+              </div>
+              <h3 class="service-title" data-i18n="srv3Title">UI и микро-анимации</h3>
+              <p class="service-desc" data-i18n="srv3Desc">
+                Минималистичные интерфейсы, тёмная и светлая темы, мультиязычность, доступность и плавные 60fps-переходы без тяжёлых библиотек.
+              </p>
+            </article>
+
+            <!-- Card 04: Tech Stack (wide) -->
+            <article class="bento-card service-card service-card--wide reveal" style="--delay: 200ms">
+              <div class="card-head-mono">
+                <span class="card-index">04</span>
+                <span class="card-kicker" data-i18n="srv4Tag">STACK</span>
+              </div>
+              <h3 class="service-title" data-i18n="srv4Title">Стек технологий</h3>
+              <p class="service-desc" data-i18n="srv4Desc">
+                Подбираю инструменты под задачу — от лёгкого чистого кода до масштабируемых fullstack-приложений.
+              </p>
+              <div class="stack-pills" aria-label="Технологии">
+                <span class="stack-pill">HTML / CSS / JS</span>
+                <span class="stack-pill">TypeScript</span>
+                <span class="stack-pill">React</span>
+                <span class="stack-pill">Next.js</span>
+                <span class="stack-pill">Vite</span>
+                <span class="stack-pill">React Native / Expo</span>
+                <span class="stack-pill">Supabase</span>
+                <span class="stack-pill">PWA</span>
+                <span class="stack-pill">Web Audio API</span>
+                <span class="stack-pill">Vitest · Playwright</span>
+              </div>
+            </article>
+
+            <!-- Card 05: Workflow (compact-wide) -->
+            <article class="bento-card service-card service-card--flow reveal" style="--delay: 260ms">
+              <div class="card-head-mono">
+                <span class="card-index">05</span>
+                <span class="card-kicker" data-i18n="srv5Tag">FLOW</span>
+              </div>
+              <h3 class="service-title" data-i18n="srv5Title">Как строится работа</h3>
+              <ol class="workflow-steps">
+                <li>
+                  <span class="step-idx">01</span>
+                  <span data-i18n="flow1">Разбор задачи, целей и объёма</span>
+                </li>
+                <li>
+                  <span class="step-idx">02</span>
+                  <span data-i18n="flow2">Прототип, структура и визуал</span>
+                </li>
+                <li>
+                  <span class="step-idx">03</span>
+                  <span data-i18n="flow3">Разработка, тест на мобильных и релиз</span>
+                </li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PROJECTS BENTO -->
       <section class="section" id="projects" aria-labelledby="projectsHeading">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head reveal">
             <div>
               <p class="eyebrow">
                 <span class="dot" aria-hidden="true"></span>
@@ -190,18 +296,18 @@
               <h2 class="section-title" id="projectsHeading" data-i18n="projectsTitle">Проекты</h2>
             </div>
             <p class="section-note" data-i18n="projectsNote">
-              Работы из GitHub и учебных инициатив. Нажмите на проект, чтобы открыть описание и ссылки.
+              Работы из GitHub и учебных инициатив. Нажмите на карточку, чтобы открыть детали, превью и ссылки.
             </p>
           </div>
 
-          <div class="project-list" id="projectList"></div>
+          <div class="project-bento" id="projectList"></div>
         </div>
       </section>
 
-      <!-- 3. CERTIFICATES -->
+      <!-- 4. CERTIFICATES -->
       <section class="section" id="certificates" aria-labelledby="certHeading">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head reveal">
             <div>
               <p class="eyebrow">
                 <span class="dot" aria-hidden="true"></span>
@@ -217,13 +323,16 @@
               class="cert-frame-btn"
               id="certPreviewBtn"
               aria-label="Увеличить сертификат"
+              data-cursor="ZOOM"
             >
-              <img
-                src="assets/certificate-yassawi.jpg"
-                alt="Сертификат бизнес-инкубатора YASSAWI — Игилик Кунанбаев"
-                loading="lazy"
-                decoding="async"
-              />
+              <span class="cert-img-wrap">
+                <img
+                  src="assets/certificate-yassawi.jpg"
+                  alt="Сертификат бизнес-инкубатора YASSAWI — Игилик Кунанбаев"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
               <span class="cert-frame-caption">
                 <span>YASSAWI STARTUP · 2026</span>
                 <span data-i18n="certZoomHint">Увеличить ↗</span>
@@ -262,11 +371,11 @@
               </div>
 
               <div class="cert-actions">
-                <button type="button" class="btn btn-primary" id="certOpenBtn" data-i18n="certOpenScan">
+                <button type="button" class="btn btn-primary magnetic" id="certOpenBtn" data-i18n="certOpenScan">
                   Смотреть скан
                 </button>
                 <a
-                  class="btn btn-secondary"
+                  class="btn btn-secondary magnetic"
                   href="assets/certificate-yassawi.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -280,21 +389,21 @@
         </div>
       </section>
 
-      <!-- 4. CONTACTS -->
+      <!-- 5. CONTACTS -->
       <section class="section" id="contacts" aria-labelledby="contactsHeading">
         <div class="container contact-layout">
-          <div>
+          <div class="reveal">
             <p class="eyebrow">
               <span class="dot" aria-hidden="true"></span>
               <span data-i18n="contactKicker">Связаться</span>
             </p>
             <h2 class="section-title" id="contactsHeading" data-i18n="contactTitle">Контакты</h2>
             <p class="contact-lead" data-i18n="contactLead">
-              Нужен сайт, оформление для соцсетей, карточка меню или монтаж ролика? Напишите удобным способом — обсудим задачу, сроки и формат.
+              Нужен сайт, лендинг, интерактивный интерфейс или веб-приложение (PWA)? Напишите удобным способом — обсудим задачу, сроки и формат работы.
             </p>
           </div>
 
-          <div class="contact-list">
+          <div class="contact-list reveal" style="--delay: 100ms">
             <a class="contact-row" href="https://t.me/nothing_iql" target="_blank" rel="noopener noreferrer">
               <div>
                 <div class="contact-key">Telegram</div>
@@ -311,13 +420,33 @@
               <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
 
-            <button type="button" class="contact-row" data-copy="@nothing_iql">
-              <div>
-                <div class="contact-key">Instagram</div>
-                <div class="contact-val">@nothing_iql</div>
-              </div>
-              <span class="contact-arrow" data-i18n="copyLabel">Копировать</span>
-            </button>
+            <div class="contact-row contact-row--split">
+              <a
+                class="contact-row-main"
+                href="https://instagram.com/nothing_iql"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div>
+                  <div class="contact-key">Instagram</div>
+                  <div class="contact-val">@nothing_iql</div>
+                </div>
+                <span class="contact-arrow" aria-hidden="true">↗</span>
+              </a>
+              <button
+                type="button"
+                class="copy-icon-btn"
+                id="copyIgBtn"
+                data-copy="@nothing_iql"
+                aria-label="Копировать @nothing_iql"
+                title="Копировать @nothing_iql"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="1"></rect>
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+                </svg>
+              </button>
+            </div>
 
             <a class="contact-row" href="https://github.com/nothingigl" target="_blank" rel="noopener noreferrer">
               <div>
@@ -352,6 +481,11 @@
             </svg>
           </button>
         </div>
+
+        <div class="modal-media" id="dialogMedia"></div>
+
+        <div class="modal-meta-grid" id="dialogMeta"></div>
+
         <p class="modal-desc" id="dialogDesc"></p>
         <ul class="modal-list" id="dialogHighlights"></ul>
         <div class="tag-row" id="dialogTags"></div>
@@ -359,7 +493,7 @@
       </div>
     </dialog>
 
-    <!-- Native Modal: Certificate Scan Zoom -->
+    <!-- Native Modal: Certificate Scan Zoom (Clean Original) -->
     <dialog id="certDialog" class="modal modal-cert" closedby="any" aria-labelledby="certModalTitle">
       <div class="cert-modal-wrap">
         <div class="cert-modal-bar">

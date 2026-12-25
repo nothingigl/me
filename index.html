@@ -3,250 +3,381 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
-    <title>nothing_iql — IQL</title>
+    <meta name="color-scheme" content="dark" />
+    <title>IQL — Игилик Кунанбаев</title>
     <meta
       name="description"
-      content="nothing_iql (IQL): сайты, визуал и прототипы без лишнего шума."
+      content="Портфолио Игилика Кунанбаева (nothing_iql): вайб-кодинг, сайты разной сложности, визуальное оформление, монтаж видео и мобилография."
     />
     <link rel="icon" type="image/svg+xml" href="assets/iql-logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=JetBrains+Mono:wght@300;400&family=Space+Grotesk:wght@300;400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
     <script>
       (function () {
         try {
-          var t = localStorage.getItem("iql-theme");
-          if (t === "light" || t === "dark") {
-            document.documentElement.setAttribute("data-theme", t);
+          var saved = localStorage.getItem("iql-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+            var meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.setAttribute("content", saved);
           }
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
-    <main class="shell" id="top">
-      <!-- 1. ОСНОВНАЯ ИНФОРМАЦИЯ + 2. НАВИГАЦИЯ -->
-      <section class="top-grid" aria-label="Основная информация и навигация">
-        <!-- Основная информация -->
-        <article class="card info-card" id="info">
-          <div class="info-top">
-            <a href="#top" aria-label="IQL">
-              <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="68 26 200 72" aria-hidden="true">
-                <rect x="78" y="34" width="6" height="52" fill="currentColor" />
-                <circle cx="152" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="5" />
-                <line x1="168" y1="74" x2="184" y2="90" stroke="#A31616" stroke-width="5" />
-                <path d="M210 34 V86 H244" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" />
-                <circle cx="256" cy="34" r="3" fill="#A31616" />
-              </svg>
-            </a>
+    <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
 
-            <div class="clock" aria-live="off">
-              <span class="clock-day" id="clockDay">ЧЕТВЕРГ</span>
-              <span class="clock-time" id="clockTime">21:20</span>
+    <!-- Header: only IQL logo on the left -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="IQL">
+          <svg
+            class="brand-logo"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="68 26 200 72"
+            aria-hidden="true"
+          >
+            <rect x="78" y="34" width="6" height="52" fill="currentColor" />
+            <circle cx="152" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="5" />
+            <line x1="168" y1="74" x2="184" y2="90" stroke="#9E2A2B" stroke-width="5" />
+            <path d="M210 34 V86 H244" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" />
+            <circle cx="256" cy="34" r="3" fill="#9E2A2B" />
+          </svg>
+        </a>
+
+        <nav class="header-nav" aria-label="Основная навигация">
+          <a href="#projects" data-i18n="navProjects">Проекты</a>
+          <a href="#certificates" data-i18n="navCert">Сертификаты</a>
+          <a href="#contacts" data-i18n="navContacts">Контакты</a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="lang-switch" role="group" aria-label="Язык сайта">
+            <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+            <button type="button" class="lang-btn" data-lang="kz" aria-pressed="false">KZ</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn"
+            aria-label="Переключить тему"
+            title="Тёмная / Светлая тема"
+          >
+            <svg
+              id="themeIcon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="menuToggle"
+            class="icon-btn menu-btn"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <path d="M4 8h16M4 16h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav aria-label="Мобильная навигация">
+        <a href="#projects" data-i18n="navProjects">Проекты</a>
+        <a href="#certificates" data-i18n="navCert">Сертификаты</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+      </nav>
+    </div>
+
+    <main id="main">
+      <!-- 1. HERO: Who I am + Short Capabilities -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-i18n="eyebrow">@nothing_iql · Туркестан, Казахстан</span>
+            </p>
+            <h1 class="hero-title" data-i18n="heroName">Игилик Кунанбаев</h1>
+            <p class="hero-role" data-i18n="heroRole">
+              Вайб-кодинг, сайты и визуальный контент.
+            </p>
+            <p class="hero-lead" data-i18n="heroLead">
+              Делаю сайты разной сложности, оформляю посты и карточки меню, снимаю и монтирую видеоролики. Без лишнего шума — понятно, чисто и по делу.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects" data-i18n="ctaProjects">Смотреть проекты</a>
+              <a class="btn btn-secondary" href="#contacts" data-i18n="ctaContacts">Связаться</a>
             </div>
           </div>
 
-          <div>
-            <h1 class="hero-title">
-              nothing_iql <span class="red">·</span><br />
-              сайты и минималистичный визуал.
-            </h1>
-            <p class="hero-sub">
-              Игилик Кунанбаев · Туркестан, Казахстан. Делаю чистые цифровые решения без визуального шума.
+          <aside class="skills-index" aria-labelledby="skillsLabel">
+            <div class="skills-label" id="skillsLabel">
+              <span data-i18n="skillsHeading">Что умею</span>
+              <span>IQL</span>
+            </div>
+
+            <div class="skill-row">
+              <span class="skill-num">01</span>
+              <div>
+                <h2 class="skill-title" data-i18n="skill1Title">Вайб-кодинг и сайты</h2>
+                <p class="skill-desc" data-i18n="skill1Desc">
+                  Сайты разной сложности: визитки, лендинги, веб-приложения и рабочие прототипы.
+                </p>
+              </div>
+            </div>
+
+            <div class="skill-row">
+              <span class="skill-num">02</span>
+              <div>
+                <h2 class="skill-title" data-i18n="skill2Title">Оформление и дизайн</h2>
+                <p class="skill-desc" data-i18n="skill2Desc">
+                  Посты для соцсетей, карточки меню, несложные дизайнерские макеты, декоры и титульные листы.
+                </p>
+              </div>
+            </div>
+
+            <div class="skill-row">
+              <span class="skill-num">03</span>
+              <div>
+                <h2 class="skill-title" data-i18n="skill3Title">Видео и мобилография</h2>
+                <p class="skill-desc" data-i18n="skill3Desc">
+                  Съёмка на телефон и монтаж видеороликов — от коротких вертикальных видео до презентаций.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. PROJECTS -->
+      <section class="section" id="projects" aria-labelledby="projectsHeading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span data-i18n="projectsKicker">Избранное</span>
+              </p>
+              <h2 class="section-title" id="projectsHeading" data-i18n="projectsTitle">Проекты</h2>
+            </div>
+            <p class="section-note" data-i18n="projectsNote">
+              Работы из GitHub и учебных инициатив. Нажмите на проект, чтобы открыть описание и ссылки.
             </p>
           </div>
 
-          <div class="info-links">
-            <a href="https://t.me/nothing_iql" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
-            <a href="https://wa.me/77713511364" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-            <a href="https://instagram.com/nothing_iql" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a href="https://github.com/nothingigl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </article>
+          <div class="project-list" id="projectList"></div>
+        </div>
+      </section>
 
-        <!-- Навигация -->
-        <nav class="card nav-card" aria-label="Навигация">
-          <div class="nav-top">
-            <span class="label"><span class="dot" aria-hidden="true"></span>Навигация</span>
-            <button type="button" class="theme-btn" id="themeToggle" aria-label="Переключить тему">
-              <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-              <span id="themeText">Светлая</span>
+      <!-- 3. CERTIFICATES -->
+      <section class="section" id="certificates" aria-labelledby="certHeading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span data-i18n="certKicker">Обучение</span>
+              </p>
+              <h2 class="section-title" id="certHeading" data-i18n="certHeading">Сертификаты</h2>
+            </div>
+          </div>
+
+          <div class="cert-layout reveal">
+            <button
+              type="button"
+              class="cert-frame-btn"
+              id="certPreviewBtn"
+              aria-label="Увеличить сертификат"
+            >
+              <img
+                src="assets/certificate-yassawi.jpg"
+                alt="Сертификат бизнес-инкубатора YASSAWI — Игилик Кунанбаев"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="cert-frame-caption">
+                <span>YASSAWI STARTUP · 2026</span>
+                <span data-i18n="certZoomHint">Увеличить ↗</span>
+              </span>
             </button>
-          </div>
 
-          <div class="nav-list">
-            <a class="nav-item" href="#services">
-              <span>Услуги</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="nav-item" href="#projects">
-              <span>Проекты</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="nav-item" href="#about">
-              <span>Обо мне</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
+            <div>
+              <h3 class="cert-title" data-i18n="certTitle">
+                Обучение вайб-кодингу и основам стартапов
+              </h3>
+              <p class="cert-desc" data-i18n="certDesc">
+                12-недельная программа бизнес-инкубатора «YASSAWI» в МКТУ им. Ходжи Ахмеда Ясави (Yasawi Startup, Туркестан). Изучал вайб-кодинг, устройство стартапов и практическую разработку итогового проекта.
+              </p>
+
+              <div class="cert-meta">
+                <div class="cert-meta-row">
+                  <span data-i18n="certOrgLabel">Площадка</span>
+                  <span data-i18n="certOrgVal">МКТУ им. Х. А. Ясави</span>
+                </div>
+                <div class="cert-meta-row">
+                  <span data-i18n="certHolderLabel">Участник</span>
+                  <span data-i18n="certHolderVal">Игилик Кунанбаев</span>
+                </div>
+                <div class="cert-meta-row">
+                  <span data-i18n="certDurationLabel">Длительность</span>
+                  <span data-i18n="certDurationVal">12 недель</span>
+                </div>
+                <div class="cert-meta-row">
+                  <span data-i18n="certPeriodLabel">Период</span>
+                  <span>17.09 — 10.12.2026</span>
+                </div>
+                <div class="cert-meta-row">
+                  <span data-i18n="certRegLabel">Рег. номер</span>
+                  <span>№ 0008</span>
+                </div>
+              </div>
+
+              <div class="cert-actions">
+                <button type="button" class="btn btn-primary" id="certOpenBtn" data-i18n="certOpenScan">
+                  Смотреть скан
+                </button>
+                <a
+                  class="btn btn-secondary"
+                  href="assets/certificate-yassawi.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="certDownloadPdf"
+                >
+                  Открыть PDF ↗
+                </a>
+              </div>
+            </div>
           </div>
-        </nav>
+        </div>
       </section>
 
-      <!-- 3. УСЛУГИ (Expand on hover/click, push others aside) -->
-      <section class="card services-card" id="services" aria-labelledby="servicesTitle">
-        <div class="section-head">
+      <!-- 4. CONTACTS -->
+      <section class="section" id="contacts" aria-labelledby="contactsHeading">
+        <div class="container contact-layout">
           <div>
-            <span class="label"><span class="dot" aria-hidden="true"></span>Услуги</span>
-            <h2 class="section-title" id="servicesTitle">Что могу сделать</h2>
-          </div>
-          <span class="services-ask-note">
-            <span class="dot" aria-hidden="true"></span>
-            Подробнее можете спросить самого
-          </span>
-        </div>
-
-        <div class="expand-strip" data-strip>
-          <button type="button" class="expand-panel" data-panel aria-expanded="false">
-            <div>
-              <div class="panel-head">
-                <span class="panel-num"><span class="dot" aria-hidden="true"></span>01</span>
-              </div>
-              <h3 class="panel-title">Сайты</h3>
-              <div class="panel-details">
-                <ul class="panel-list">
-                  <li>Визитка / QR-меню</li>
-                  <li>Лендинг под услугу</li>
-                  <li>Многостраничник / каталог</li>
-                </ul>
-              </div>
-            </div>
-            <span class="panel-foot">Наведите или нажмите</span>
-          </button>
-
-          <button type="button" class="expand-panel" data-panel aria-expanded="false">
-            <div>
-              <div class="panel-head">
-                <span class="panel-num"><span class="dot" aria-hidden="true"></span>02</span>
-              </div>
-              <h3 class="panel-title">Визуал</h3>
-              <div class="panel-details">
-                <ul class="panel-list">
-                  <li>Посты и карусели</li>
-                  <li>Презентации</li>
-                  <li>Мини-брендинг</li>
-                </ul>
-              </div>
-            </div>
-            <span class="panel-foot">Наведите или нажмите</span>
-          </button>
-
-          <button type="button" class="expand-panel" data-panel aria-expanded="false">
-            <div>
-              <div class="panel-head">
-                <span class="panel-num"><span class="dot" aria-hidden="true"></span>03</span>
-              </div>
-              <h3 class="panel-title">Прототипы</h3>
-              <div class="panel-details">
-                <ul class="panel-list">
-                  <li>Веб-приложения</li>
-                  <li>Быстрый запуск MVP</li>
-                  <li>Адаптация под телефон</li>
-                </ul>
-              </div>
-            </div>
-            <span class="panel-foot">Наведите или нажмите</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- 4. ПРОЕКТЫ (Expand on hover/click, push others aside) -->
-      <section class="card projects-card" id="projects" aria-labelledby="projectsTitle">
-        <div class="section-head">
-          <div>
-            <span class="label"><span class="dot" aria-hidden="true"></span>Проекты</span>
-            <h2 class="section-title" id="projectsTitle">Работы</h2>
-          </div>
-          <span class="section-note">Наведите, чтобы раскрыть</span>
-        </div>
-
-        <div class="proj-strip" data-strip>
-          <div class="expand-panel" data-panel role="button" tabindex="0" aria-expanded="false">
-            <div>
-              <div class="panel-head">
-                <span class="panel-num"><span class="dot" aria-hidden="true"></span>01</span>
-              </div>
-              <h3 class="panel-title">Qazbeks</h3>
-              <div class="panel-details">
-                <p class="proj-tags">Брендинг / Маркетинг / Приложение</p>
-                <p class="proj-desc">Упаковка локальной кофейни в Туркестане и приложение лояльности QAZ.</p>
-                <a class="proj-link" href="https://appqazbeks-coffee.vercel.app" target="_blank" rel="noopener noreferrer">Открыть QAZ ↗</a>
-              </div>
-            </div>
-            <span class="panel-foot">@qazbeks_coffee</span>
+            <p class="eyebrow">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-i18n="contactKicker">Связаться</span>
+            </p>
+            <h2 class="section-title" id="contactsHeading" data-i18n="contactTitle">Контакты</h2>
+            <p class="contact-lead" data-i18n="contactLead">
+              Нужен сайт, оформление для соцсетей, карточка меню или монтаж ролика? Напишите удобным способом — обсудим задачу, сроки и формат.
+            </p>
           </div>
 
-          <div class="expand-panel" data-panel role="button" tabindex="0" aria-expanded="false">
-            <div>
-              <div class="panel-head">
-                <span class="panel-num"><span class="dot" aria-hidden="true"></span>02</span>
+          <div class="contact-list">
+            <a class="contact-row" href="https://t.me/nothing_iql" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="contact-key">Telegram</div>
+                <div class="contact-val">@nothing_iql</div>
               </div>
-              <h3 class="panel-title">IQL</h3>
-              <div class="panel-details">
-                <p class="proj-tags">Дизайн-система / Веб</p>
-                <p class="proj-desc">Личная визуальная система nothing_iql: палитра, шрифты, логотип и UI.</p>
-              </div>
-            </div>
-            <span class="panel-foot">nothing_iql</span>
-          </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
 
-          <div class="expand-panel" data-panel role="button" tabindex="0" aria-expanded="false">
-            <div>
-              <div class="panel-head">
-                <span class="panel-num"><span class="dot" aria-hidden="true"></span>03</span>
+            <a class="contact-row" href="https://wa.me/77713511364" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="contact-key">WhatsApp</div>
+                <div class="contact-val">+7 771 351 13 64</div>
               </div>
-              <h3 class="panel-title">Cafe-Vibes</h3>
-              <div class="panel-details">
-                <p class="proj-tags">Веб-приложение</p>
-                <p class="proj-desc">Прототип веб-приложения для кофейни с адаптивным интерфейсом.</p>
-              </div>
-            </div>
-            <span class="panel-foot">Prototype</span>
-          </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
 
-          <div class="expand-panel" data-panel role="button" tabindex="0" aria-expanded="false">
-            <div>
-              <div class="panel-head">
-                <span class="panel-num"><span class="dot" aria-hidden="true"></span>04</span>
+            <button type="button" class="contact-row" data-copy="@nothing_iql">
+              <div>
+                <div class="contact-key">Instagram</div>
+                <div class="contact-val">@nothing_iql</div>
               </div>
-              <h3 class="panel-title">Дюна 3</h3>
-              <div class="panel-details">
-                <p class="proj-tags">Дизайн постов / Сторителлинг</p>
-                <p class="proj-desc">4-страничная визуальная карусель с разбором лора в тёмной эстетике.</p>
+              <span class="contact-arrow" data-i18n="copyLabel">Копировать</span>
+            </button>
+
+            <a class="contact-row" href="https://github.com/nothingigl" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="contact-key">GitHub</div>
+                <div class="contact-val">github.com/nothingigl</div>
               </div>
-            </div>
-            <span class="panel-foot">Карусель</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
-      </section>
-
-      <!-- 5. ОБО МНЕ (КОРОТКО) -->
-      <section class="card about-card" id="about" aria-labelledby="aboutTitle">
-        <div>
-          <span class="label"><span class="dot" aria-hidden="true"></span>Обо мне</span>
-          <h2 class="section-title" id="aboutTitle">Коротко</h2>
-        </div>
-        <p class="about-text">
-          Коротко о себе — допишу позже.
-        </p>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span data-i18n="footerCopy">© 2026 IQL — Туркестан, Казахстан.</span>
+        <span>nothing_iql</span>
+      </div>
+    </footer>
+
+    <!-- Native Modal: Project Details -->
+    <dialog id="projectDialog" class="modal" closedby="any" aria-labelledby="dialogTitle">
+      <div class="modal-body">
+        <div class="modal-top">
+          <div>
+            <span class="modal-kicker" id="dialogKicker"></span>
+            <h2 class="modal-title" id="dialogTitle"></h2>
+          </div>
+          <button type="button" class="modal-close" id="dialogClose" aria-label="Закрыть">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="modal-desc" id="dialogDesc"></p>
+        <ul class="modal-list" id="dialogHighlights"></ul>
+        <div class="tag-row" id="dialogTags"></div>
+        <div class="modal-actions" id="dialogActions"></div>
+      </div>
+    </dialog>
+
+    <!-- Native Modal: Certificate Scan Zoom -->
+    <dialog id="certDialog" class="modal modal-cert" closedby="any" aria-labelledby="certModalTitle">
+      <div class="cert-modal-wrap">
+        <div class="cert-modal-bar">
+          <span class="modal-kicker" id="certModalTitle">YASSAWI STARTUP · № 0008</span>
+          <button type="button" class="modal-close" id="certDialogClose" aria-label="Закрыть">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <img
+          src="assets/certificate-yassawi.jpg"
+          alt="Сертификат бизнес-инкубатора YASSAWI в полном размере"
+        />
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
   </body>
